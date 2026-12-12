@@ -497,7 +497,7 @@ window.Effets = function (deps) {
       },
       draw(ctx, f, t) {
         const vx = FX.W / 2 + Math.sin(t * 0.9) * 120, g = ctx.createRadialGradient(vx, FX.H / 2, FX.H * 0.25, vx, FX.H / 2, FX.H * 0.95);
-        g.addColorStop(0, 'rgba(40,0,20,0)'); g.addColorStop(1, 'rgba(40,0,20,0.5)');
+        g.addColorStop(0, 'rgba(10,8,40,0)'); g.addColorStop(1, 'rgba(10,8,40,0.5)');
         ctx.globalAlpha = f; ctx.fillStyle = g; ctx.fillRect(0, 0, FX.W, FX.H);
         for (const b of bubbles) {
           ctx.globalAlpha = f * 0.75; ctx.strokeStyle = 'rgba(255,236,170,0.8)'; ctx.lineWidth = 1.2;
@@ -863,7 +863,7 @@ window.Effets = function (deps) {
       document.body.appendChild(svg);
     }
     const drips = []; let acc = 0;
-    const COLS = ['200,20,40', '241,191,79', '140,12,28'];
+    const COLS = ['42,75,143', '241,191,79', '20,34,74'];
     const sys = FX.add({
       update(dt) {
         if (!this.dying) {
@@ -880,7 +880,7 @@ window.Effets = function (deps) {
       draw(ctx, f, t) {
         const W = FX.W;
         ctx.globalAlpha = f;
-        const band = ctx.createLinearGradient(0, 0, 0, 30); band.addColorStop(0, '#8e1424'); band.addColorStop(1, '#c3121f');
+        const band = ctx.createLinearGradient(0, 0, 0, 30); band.addColorStop(0, '#101d42'); band.addColorStop(1, '#2a4b8f');
         ctx.fillStyle = band; ctx.beginPath(); ctx.moveTo(0, 0);
         for (let x = 0; x <= W + 10; x += 10) ctx.lineTo(x, 14 + Math.sin(x * 0.03 + t) * 5 + Math.sin(x * 0.11 + t * 2) * 2);
         ctx.lineTo(W, 0); ctx.fill();
@@ -984,7 +984,7 @@ window.Effets = function (deps) {
         const rg = document.createRange(); rg.setStart(node, i); rg.setEnd(node, i + 1);
         const r = rg.getBoundingClientRect(), col = pick(COLS), sp = document.createElement('span');
         sp.className = 'letter-fly'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ch;
-        sp.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';line-height:' + r.height + 'px;color:' + col + ';text-shadow:0 0 12px ' + col + ',0 0 28px ' + col + ',0 3px 0 #6e0b16;';
+        sp.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';line-height:' + r.height + 'px;color:' + col + ';text-shadow:0 0 12px ' + col + ',0 0 28px ' + col + ',0 3px 0 #4a2e08;';
         document.body.appendChild(sp);
         letters.push({ sp, hx: r.left + r.width / 2, hy: r.top + r.height / 2, x: 0, y: 0, vx: rnd(-300, 300), vy: rnd(-500, -150), ph: rnd(0, TAU), fq: rnd(0.4, 0.9) });
       }
@@ -1316,7 +1316,7 @@ window.Effets = function (deps) {
         prune(fire, (p) => p.life > 0);
       },
       draw(ctx, f, t) {
-        ctx.globalAlpha = f * 0.3; ctx.fillStyle = '#1a0004'; ctx.fillRect(0, 0, FX.W, FX.H);
+        ctx.globalAlpha = f * 0.3; ctx.fillStyle = '#04050f'; ctx.fillRect(0, 0, FX.W, FX.H);
         if (hist.length > 2 && flight.pause <= 0) {
           const sc = clamp(FX.W / 1200, 0.6, 1.1), pts = samples(15 * sc);
           for (let i = pts.length - 1; i >= 1; i--) {
