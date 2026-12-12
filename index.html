@@ -663,7 +663,7 @@
         </section>
 
         <section class="panel" id="panelSucces" role="tabpanel" aria-labelledby="navSucces">
-          <div class="panel-head"><h2>Succès</h2><span id="succesProgress">0/28</span></div>
+          <div class="panel-head"><h2>Succès</h2><span id="succesProgress">0/36</span></div>
           <div id="succesContent"></div>
           <p class="panel-note">Touche un jeton gagné pour rejouer son évent.</p>
         </section>
@@ -2018,7 +2018,7 @@
   }
 
   // ==================================================================
-  // ÉVENTS DE RARETÉ — 28 succès collectionnables
+  // ÉVENTS DE RARETÉ — 36 succès collectionnables
   // ==================================================================
   const RARITY_KEY = 'tcqm_rarity_v1';
   let unlockedAchv = {}, lastUnlocked = null;
@@ -2047,6 +2047,7 @@
     e008:['Aurore boréale','🌌'], e009:['Éclipse totale','🌑'], e010:['Orage','⚡'], e011:['Brasier','🔥'], e012:['Mer de nuages','☁️'], e013:['Marée montante','🌊'], e014:["Bug de l'écran",'🖥️'],
     l015:['Coups de katana','🗡️'], l016:['La machine fond','🫠'], l017:['Gravité','🪐'], l018:['La parade','🦊'], l019:['Lettres en fuite','🔤'], l020:['Tourbillon','🌀'], l021:['Onde de choc','💥'],
     m025:['Trou noir','🕳️'], m026:['Réalité fracturée','🔺'], m027:['Surcharge divine','☀️'], m028:['Effondrement temporel','⏳'], m029:['Dimension parallèle','🪞'], m030:['Le Dévoreur de mondes','🐉'],
+    r031:['Neige','❄️'], r032:['Bulles de savon','🫧'], e033:['Hyperespace','🌠'], e034:['Lanternes célestes','🏮'], l035:['Kaléidoscope','🔮'], l036:['La Réussite','🃏'], m037:['Supernova','💫'], m038:['Décollage','🚀'],
     u000:['Le gardien du jeu','👁️']
   };
   const tierOf = id => ({r:'rare',e:'epic',l:'legendary',m:'mythic',u:'unique'})[id[0]];
