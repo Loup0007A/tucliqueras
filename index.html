@@ -277,9 +277,9 @@
   .chip:disabled .chip-name { color: #5d6378; }
   .chip.new .chip-disc { animation: chipPop 0.5s ease; }
   @keyframes chipPop { 0% { transform: scale(0.5) rotate(-90deg); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
-  .tier-rare { --t: #3fc27a; } .tier-epic { --t: #9b6bff; } .tier-legendary { --t: #f08a24; } .tier-mythic { --t: #ff4a57; } .tier-unique { --t: var(--gold); }
+  .tier-rare { --t: #3fc27a; } .tier-epic { --t: #9b6bff; } .tier-legendary { --t: #f08a24; } .tier-mythic { --t: #ff4a57; } .tier-cinematic { --t: #8fdcff; } .tier-unique { --t: var(--gold); }
   .tier .tier-label { color: var(--t); }
-  .tier-rare .chip-disc { --c: #1f8a52; } .tier-epic .chip-disc { --c: #5b34c4; } .tier-legendary .chip-disc { --c: #cf6a10; } .tier-mythic .chip-disc { --c: #c2121f; }
+  .tier-rare .chip-disc { --c: #1f8a52; } .tier-epic .chip-disc { --c: #5b34c4; } .tier-legendary .chip-disc { --c: #cf6a10; } .tier-mythic .chip-disc { --c: #c2121f; } .tier-cinematic .chip-disc { --c: #1b5f86; }
   .tier-unique .chip-disc { --c: #151010; border-color: var(--gold); }
 
   /* réglages */
@@ -484,7 +484,7 @@
   .evt-chip .chip-disc { --c: var(--tc); width: 112px; height: 112px; font-size: 2.8rem; border-width: 10px; box-shadow: 0 0 0 3px var(--c), 0 0 50px 6px var(--tc), 0 14px 24px -6px #000; animation: chipSpin 1s cubic-bezier(.2,.9,.3,1); }
   @keyframes chipSpin { 0% { transform: rotateY(720deg) scale(0.3); } 100% { transform: rotateY(0) scale(1); } }
   .evt-reveal.t-epic .chip-disc { --c: #5b34c4; } .evt-reveal.t-legendary .chip-disc { --c: #cf6a10; } .evt-reveal.t-mythic .chip-disc { --c: #c2121f; } .evt-reveal.t-unique .chip-disc { --c: #151010; border-color: var(--gold); }
-  .rarity-toast.t-rare .chip-disc { --c: #1f8a52; }
+  .rarity-toast.t-rare .chip-disc { --c: #1f8a52; } .rarity-toast.t-cinematic .chip-disc { --c: #1b5f86; }
   .evt-tier { margin-top: 6px; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--tc); text-shadow: 0 2px 10px #000; }
   .evt-name { font-family: var(--f-sign); font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.02; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,0.55), 0 0 34px var(--tc); }
   .evt-new { font-size: 0.8rem; font-weight: 800; color: #070b1a; background: var(--tc); padding: 3px 11px; border-radius: 99px; }
@@ -663,7 +663,7 @@
         </section>
 
         <section class="panel" id="panelSucces" role="tabpanel" aria-labelledby="navSucces">
-          <div class="panel-head"><h2>Succès</h2><span id="succesProgress">0/36</span></div>
+          <div class="panel-head"><h2>Succès</h2><span id="succesProgress">0/56</span></div>
           <div id="succesContent"></div>
           <p class="panel-note">Touche un jeton gagné pour rejouer son évent.</p>
         </section>
@@ -2018,7 +2018,7 @@
   }
 
   // ==================================================================
-  // ÉVENTS DE RARETÉ — 36 succès collectionnables
+  // ÉVENTS DE RARETÉ — 56 succès collectionnables
   // ==================================================================
   const RARITY_KEY = 'tcqm_rarity_v1';
   let unlockedAchv = {}, lastUnlocked = null;
@@ -2048,19 +2048,25 @@
     l015:['Coups de katana','🗡️'], l016:['La machine fond','🫠'], l017:['Gravité','🪐'], l018:['La parade','🦊'], l019:['Lettres en fuite','🔤'], l020:['Tourbillon','🌀'], l021:['Onde de choc','💥'],
     m025:['Trou noir','🕳️'], m026:['Réalité fracturée','🔺'], m027:['Surcharge divine','☀️'], m028:['Effondrement temporel','⏳'], m029:['Dimension parallèle','🪞'], m030:['Le Dévoreur de mondes','🐉'],
     r031:['Neige','❄️'], r032:['Bulles de savon','🫧'], e033:['Hyperespace','🌠'], e034:['Lanternes célestes','🏮'], l035:['Kaléidoscope','🔮'], l036:['La Réussite','🃏'], m037:['Supernova','💫'], m038:['Décollage','🚀'],
+    c039:['Le Dernier Clic','🤠'], c040:['Odyssée','🪐'], c041:['Grand Bleu','🐋'], c042:['Le Phare','🔦'], c043:['Train de nuit','🚂'],
+    c044:['Ville néon','🌃'], c045:['Le Casse','💎'], c046:['Film noir','🕵️'], c047:['Le Colosse','🗿'], c048:['Éruption','🌋'],
+    c049:['Forêt enchantée','🍄'], c050:['Invasion','🛸'], c051:['Course-poursuite','🏎️'], c052:['Le Bal','💃'], c053:['Générique de fin','🎬'],
+    c054:['Aube','🌅'], c055:['Le Labyrinthe','🧭'], c056:['Big Bang','🌟'], c057:["L'Ascension",'🏔️'], c058:['Rideau','🎭'],
     u000:['Le gardien du jeu','👁️']
   };
-  const tierOf = id => ({r:'rare',e:'epic',l:'legendary',m:'mythic',u:'unique'})[id[0]];
+  const tierOf = id => ({r:'rare',e:'epic',l:'legendary',m:'mythic',c:'cinematic',u:'unique'})[id[0]];
+  let cineIsNew = false;
+  const cineStats = () => ({ clicks: count - sessionClickBase, minutes: Math.round(sessionSeconds/60), points });
   const GUARDIAN_LINES = ["Je te vois cliquer depuis le début.","Chaque geste que tu fais ici m'était destiné.","Tu as tout collectionné. Il ne reste rien à gagner.","La seule chose qui manque à ta collection, c'est la sortie."];
-  const ACHIEVEMENTS = Object.keys(NAMES).map(id => ({ id, tier: tierOf(id), name: NAMES[id][0], icon: NAMES[id][1], run: id==='u000' ? () => E.guardian(GUARDIAN_LINES) : E.runs[id] }));
-  const RARITY_ORDER = ['unique','mythic','legendary','epic','rare'];
-  const RARITY_LABELS = { rare:'Rare', epic:'Épique', legendary:'Légendaire', mythic:'Mythique', unique:'Unique' };
-  const RARITY_COLORS = { rare:'#3fc27a', epic:'#9b6bff', legendary:'#f08a24', mythic:'#ff4a57', unique:'#f1bf4f' };
+  const ACHIEVEMENTS = Object.keys(NAMES).map(id => ({ id, tier: tierOf(id), name: NAMES[id][0], icon: NAMES[id][1], run: id==='u000' ? () => E.guardian(GUARDIAN_LINES) : id[0]==='c' ? () => E.runs[id]({ title: NAMES[id][0], isNew: cineIsNew, stats: cineStats }) : E.runs[id] }));
+  const RARITY_ORDER = ['unique','mythic','cinematic','legendary','epic','rare'];
+  const RARITY_LABELS = { rare:'Rare', epic:'Épique', legendary:'Légendaire', mythic:'Mythique', cinematic:'Cinématique', unique:'Unique' };
+  const RARITY_COLORS = { rare:'#3fc27a', epic:'#9b6bff', legendary:'#f08a24', mythic:'#ff4a57', cinematic:'#8fdcff', unique:'#f1bf4f' };
   const RARITY_PROBA = {
-    click: { unique:0.00000001, mythic:0.0001, legendary:0.001, epic:0.01, rare:0.03 },
-    ten:   { unique:0.00001,    mythic:0.00499, legendary:0.045, epic:0.20, rare:0.75 }
+    click: { unique:0.00000001, mythic:0.0001, cinematic:0.0005, legendary:0.001, epic:0.01, rare:0.03 },
+    ten:   { unique:0.00001,    mythic:0.00499, cinematic:0.03, legendary:0.045, epic:0.20, rare:0.75 }
   };
-  const EFFECT_MS = { rare:9000, epic:11000, legendary:13000, mythic:15000, unique:16000 };
+  const EFFECT_MS = { rare:9000, epic:11000, legendary:13000, mythic:15000, cinematic:20000, unique:16000 };
   const REVEAL_MS = { epic:1700, legendary:2100, mythic:2600, unique:3200 };
 
   function stopEffect(){
@@ -2090,11 +2096,12 @@
     if (completed){
       const guardian = ACHIEVEMENTS.find(a=>a.id==='u000');
       setTimeout(()=>{ revealEvent(guardian, true); runEffect(guardian, 700); setTimeout(()=>celebrate("Collection complète. Rien de tout cela ne comptait. La sortie, si."), 3600); }, 2200);
-    } else runEffect(chosen, tier==='rare' ? 0 : 450);
+    } else { cineIsNew = isNew; runEffect(chosen, (tier==='rare' || tier==='cinematic') ? 0 : 450); }
   }
   // révélation cinématique : bandeau pour les rares, plein écran à partir d'épique
   function revealEvent(achv, isNew){
     const tier = achv.tier, col = RARITY_COLORS[tier];
+    if (tier === 'cinematic' && !motionReduced()) return; // le film affiche son propre carton-titre
     if (tier === 'rare' || motionReduced()){
       const t = document.createElement('div');
       t.className = 'rarity-toast t-'+tier; t.setAttribute('role','status'); t.style.setProperty('--tc', col);
@@ -2125,7 +2132,7 @@
   function scheduleRarityTicks(){ setInterval(()=>{ if (ready && !departed) rollRarity('ten'); }, 10*60*1000); }
 
   function renderSucces(){
-    const tiers = ['rare','epic','legendary','mythic','unique'];
+    const tiers = ['rare','epic','legendary','mythic','cinematic','unique'];
     let total=0, got=0;
     succesContent.innerHTML = '';
     tiers.forEach(tier=>{
@@ -2152,7 +2159,8 @@
     if (!achv) return;
     if (motionReduced()){ showMessage("Les animations sont réduites : l'évent « "+achv.name+" » reste rangé."); return; }
     revealEvent(achv, false);
-    runEffect(achv, achv.tier==='rare' ? 0 : 450);
+    cineIsNew = false;
+    runEffect(achv, (achv.tier==='rare' || achv.tier==='cinematic') ? 0 : 450);
   });
   function celebrate(text){
     const el=document.createElement('div'); el.className='celebrate-banner'; el.textContent=text;
